@@ -1,0 +1,15 @@
+{
+  "name": "lich-viet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Vietnamese lunar calendar for Cloudflare Pages",
+  "scripts": {
+    "dev": "npx --yes serve -l 4173 .",
+    "preview": "npx --yes serve -l 4173 .",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@lichta/core": "^3.0.1",
+    "vietnamese-days": "^1.5.4"
+  }
+}
