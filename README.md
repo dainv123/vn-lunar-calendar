@@ -23,22 +23,21 @@ Or any static file server from the repo root.
 npm run smoke
 ```
 
-## Cloudflare Pages
+## Cloudflare
+
+Static root deploy via Workers assets (`wrangler.toml` → `[assets] directory = "."`).
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | None |
-| Build command | _(empty)_ |
-| Build output directory | `/` (repository root) |
 | Production branch | `main` |
+| Deploy command | `npx wrangler deploy` or `npm run deploy` |
+| App build | none (no bundler) |
 
-No Node build is required. Deploy the static files as-is.
-
-Config in-repo: `wrangler.toml` (Pages output dir) and `_headers` (cache/security). Short notes: [`docs/cloudflare-pages.md`](docs/cloudflare-pages.md).
+`_headers` at the repo root covers cache/security. Notes: [`docs/cloudflare-pages.md`](docs/cloudflare-pages.md).
 
 ```bash
-# Optional local Pages preview (needs Cloudflare account login for some flows)
-npx wrangler pages dev .
+npm run deploy          # wrangler deploy (needs Cloudflare auth)
+npm run preview         # local static server
 ```
 
 ## Design notes
