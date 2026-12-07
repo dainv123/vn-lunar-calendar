@@ -1,8 +1,16 @@
-# Cloudflare Pages — static site (no build step)
-# Dashboard: Framework preset = None, Build command empty, Output directory = /
-# Local preview: npx wrangler pages dev .
-# Deploy (optional CLI): npx wrangler pages deploy . --project-name=lich-viet
+# Static Lịch Việt — Cloudflare deploy
+#
+# Dashboard (Workers Builds / custom deploy):
+#   Deploy command = npx wrangler deploy   (or: npm run deploy)
+#
+# Classic Pages Git (no wrangler deploy step):
+#   Framework preset = None, Build command empty, Output directory = /
+#
+# Local: npm run preview | npx wrangler deploy --dry-run
 
 name = "lich-viet"
 compatibility_date = "2025-12-01"
-pages_build_output_dir = "."
+
+# Static assets at repo root (index.html, css/, js/, assets/, _headers)
+[assets]
+directory = "."
