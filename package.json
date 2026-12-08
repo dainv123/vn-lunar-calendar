@@ -2,7 +2,7 @@
   "name": "lich-viet",
   "version": "1.0.0",
   "private": true,
-  "description": "Static Vietnamese lunar calendar for Cloudflare Pages",
+  "description": "Static Vietnamese lunar calendar with ngày tốt/xấu (Ze Ri) for Cloudflare",
   "scripts": {
     "dev": "npx --yes serve -l 4173 .",
     "preview": "npx --yes serve -l 4173 .",

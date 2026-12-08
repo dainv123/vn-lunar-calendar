@@ -1,8 +1,10 @@
 # Lịch Việt
 
-Static Vietnamese lunar calendar for **Cloudflare Pages** (no backend).
+Static Vietnamese lunar calendar for **Cloudflare** (no backend).
 
-Solar + lunar month grid, Can Chi, tiết khí, trực, giờ hoàng đạo, and Vietnamese holidays.
+Solar + lunar month grid, **chọn ngày theo việc** (Hoàng Đạo / Trực / kỵ nhật), Can Chi, tiết khí, giờ hoàng đạo, and Vietnamese holidays.
+
+Ze Ri rules: [`docs/rules.md`](docs/rules.md) (APIs from [@lichta/core](https://lichta.zeforc.com/api)).
 
 ## Stack
 

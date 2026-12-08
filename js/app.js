@@ -17,6 +17,8 @@ import {
   isHoliday,
 } from "https://cdn.jsdelivr.net/npm/vietnamese-days/+esm";
 
+import { PURPOSES, scoreDay, verdictLabel } from "./ze-ri.js";
+
 const WEEKDAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
 const HOUR_RANGES = [
@@ -69,14 +71,21 @@ const els = {
   detailCanChi: document.getElementById("detail-canchi"),
   detailTietKhi: document.getElementById("detail-tietkhi"),
   detailTruc: document.getElementById("detail-truc"),
+  detailThanSat: document.getElementById("detail-thansat"),
   hourGrid: document.getElementById("hour-grid"),
   detailHolidays: document.getElementById("detail-holidays"),
+  purposeChips: document.getElementById("purpose-chips"),
+  purposeHint: document.getElementById("purpose-hint"),
+  zeRiVerdict: document.getElementById("ze-ri-verdict"),
+  zeRiVerdictLabel: document.getElementById("ze-ri-verdict-label"),
+  zeRiReasons: document.getElementById("ze-ri-reasons"),
 };
 
 const state = {
   viewYear: 0,
   viewMonth: 0, // 1-12
   selected: null, // Date local midnight
+  purposeId: "general",
 };
 
 function startOfDay(date) {
@@ -215,6 +224,35 @@ function closeSheet() {
   }, 320);
 }
 
+function renderPurposeChips() {
+  els.purposeChips.innerHTML = PURPOSES.map((p) => {
+    const pressed = p.id === state.purposeId;
+    return `
+      <button
+        type="button"
+        class="purpose-chip ${pressed ? "is-active" : ""}"
+        role="radio"
+        aria-checked="${pressed ? "true" : "false"}"
+        data-purpose="${p.id}"
+      >
+        ${p.label}
+      </button>
+    `;
+  }).join("");
+
+  const active = PURPOSES.find((p) => p.id === state.purposeId) || PURPOSES[0];
+  els.purposeHint.textContent = active.hint;
+}
+
+function renderZeRiVerdict(assessment) {
+  const label = verdictLabel(assessment.verdict);
+  els.zeRiVerdict.dataset.verdict = assessment.verdict;
+  els.zeRiVerdictLabel.textContent = label;
+  els.zeRiReasons.innerHTML = assessment.reasons
+    .map((reason) => `<li>${reason}</li>`)
+    .join("");
+}
+
 function renderDetail(date, holidayMap) {
   const y = date.getFullYear();
   const m = date.getMonth() + 1;
@@ -224,6 +262,7 @@ function renderDetail(date, holidayMap) {
   const truc = getTruc(lunar.jd);
   const hours = getAuspiciousHours(lunar.jd);
   const hourIndices = getAuspiciousHourIndices(lunar.jd);
+  const assessment = scoreDay(state.purposeId, { jd: lunar.jd, lunar });
   const key = toKey(date);
 
   els.detailWeekday.textContent = WEEKDAY_VI[date.getDay()];
@@ -244,6 +283,8 @@ function renderDetail(date, holidayMap) {
 
   els.detailTietKhi.textContent = term?.name || "—";
   els.detailTruc.textContent = truc || "—";
+  els.detailThanSat.textContent = assessment.thanSat?.fullName || assessment.thanSat?.name || "—";
+  renderZeRiVerdict(assessment);
 
   els.hourGrid.innerHTML = hours
     .map((name, i) => {
@@ -346,15 +387,24 @@ function renderCalendar({ animate = false } = {}) {
         isMung1
           ? `1/${cell.lunar.month}${cell.lunar.isLeap ? "n" : ""}`
           : String(lunarDay);
+      const assessment = cell.isCurrentMonth
+        ? scoreDay(state.purposeId, { jd: cell.lunar.jd, lunar: cell.lunar })
+        : null;
+      const zeRiClass = assessment ? `ze-ri-${assessment.verdict}` : "";
       const classes = [
         "day-cell",
         cell.isCurrentMonth ? "" : "is-outside",
         cell.isToday ? "is-today" : "",
         cell.isSelected ? "is-selected" : "",
         dayHasHolidayMarker(key, holidayMap) ? "has-holiday" : "",
+        zeRiClass,
       ]
         .filter(Boolean)
         .join(" ");
+
+      const zeRiHint = assessment
+        ? `, ${verdictLabel(assessment.verdict).toLowerCase()} cho việc đã chọn`
+        : "";
 
       return `
         <button
@@ -362,7 +412,7 @@ function renderCalendar({ animate = false } = {}) {
           class="${classes}"
           role="gridcell"
           data-date="${key}"
-          aria-label="${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}, âm ${lunarLabel}"
+          aria-label="${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}, âm ${lunarLabel}${zeRiHint}"
           aria-current="${cell.isSelected ? "date" : "false"}"
         >
           <span class="solar-num">${date.getDate()}</span>
@@ -405,11 +455,24 @@ function goToday() {
   selectDate(new Date(), { openMobile: true });
 }
 
+function setPurpose(purposeId) {
+  if (!PURPOSES.some((p) => p.id === purposeId)) return;
+  state.purposeId = purposeId;
+  renderPurposeChips();
+  renderCalendar({ animate: false });
+}
+
 function bindEvents() {
   els.prevMonth.addEventListener("click", () => shiftMonth(-1));
   els.nextMonth.addEventListener("click", () => shiftMonth(1));
   els.todayBtn.addEventListener("click", goToday);
   els.monthLabel.addEventListener("click", goToday);
+
+  els.purposeChips.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-purpose]");
+    if (!btn) return;
+    setPurpose(btn.dataset.purpose);
+  });
 
   els.dayGrid.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-date]");
@@ -452,6 +515,7 @@ function init() {
   state.viewMonth = today.getMonth() + 1;
 
   renderWeekdays();
+  renderPurposeChips();
   bindEvents();
   renderCalendar({ animate: true });
 

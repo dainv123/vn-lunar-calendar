@@ -304,6 +304,87 @@ button:focus-visible,
 .calendar-panel {
   padding: var(--space-200);
   overflow: hidden;
+  display: grid;
+  gap: var(--space-200);
+}
+
+/* -------------------------------------------------------------------------
+ * Ze Ri — purpose picker (one job: filter days by intent)
+ * ------------------------------------------------------------------------- */
+.purpose-bar {
+  display: grid;
+  gap: var(--space-100);
+}
+
+.purpose-bar-copy {
+  display: grid;
+  gap: var(--space-50);
+}
+
+.purpose-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-50);
+}
+
+.purpose-chip {
+  min-height: 2.25rem;
+  padding: var(--space-50) var(--space-100);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  transition:
+    background-color var(--duration-mid) var(--ease-out-expo),
+    border-color var(--duration-mid) var(--ease-out-expo),
+    color var(--duration-mid) var(--ease-out-expo);
+}
+
+.purpose-chip:hover {
+  border-color: rgba(63, 208, 201, 0.35);
+  color: var(--color-text);
+}
+
+.purpose-chip.is-active {
+  color: var(--color-ink-0);
+  background: var(--gradient-selected);
+  border-color: transparent;
+}
+
+.ze-ri-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-100);
+  margin: 0;
+  color: var(--color-text-faint);
+}
+
+.ze-ri-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+}
+
+.ze-ri-legend span::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: var(--radius-pill);
+}
+
+.legend-tot::before {
+  background: var(--color-today);
+}
+
+.legend-trung::before {
+  background: var(--color-text-faint);
+}
+
+.legend-xau::before {
+  background: var(--color-danger-soft);
 }
 
 /* -------------------------------------------------------------------------
@@ -411,6 +492,45 @@ button:focus-visible,
   background: #7a4d00;
 }
 
+.day-cell.ze-ri-tot {
+  box-shadow: inset 0 -2px 0 0 rgba(52, 211, 153, 0.85);
+}
+
+.day-cell.ze-ri-xau {
+  box-shadow: inset 0 -2px 0 0 rgba(248, 113, 113, 0.75);
+}
+
+.day-cell.ze-ri-trung {
+  box-shadow: inset 0 -2px 0 0 rgba(95, 107, 125, 0.55);
+}
+
+.day-cell.is-today.ze-ri-tot {
+  box-shadow:
+    0 0 0 1px rgba(52, 211, 153, 0.55),
+    0 0 24px rgba(52, 211, 153, 0.28),
+    inset 0 -2px 0 0 rgba(52, 211, 153, 0.85);
+}
+
+.day-cell.is-today.ze-ri-xau {
+  box-shadow:
+    0 0 0 1px rgba(52, 211, 153, 0.55),
+    0 0 24px rgba(52, 211, 153, 0.28),
+    inset 0 -2px 0 0 rgba(248, 113, 113, 0.75);
+}
+
+.day-cell.is-today.ze-ri-trung {
+  box-shadow:
+    0 0 0 1px rgba(52, 211, 153, 0.55),
+    0 0 24px rgba(52, 211, 153, 0.28),
+    inset 0 -2px 0 0 rgba(95, 107, 125, 0.55);
+}
+
+.day-cell.is-selected.ze-ri-tot,
+.day-cell.is-selected.ze-ri-xau,
+.day-cell.is-selected.ze-ri-trung {
+  box-shadow: 0 10px 28px rgba(45, 212, 191, 0.22);
+}
+
 .solar-num {
   font-family: var(--font-mono);
   font-size: var(--text-lg);
@@ -455,6 +575,47 @@ button:focus-visible,
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.ze-ri-verdict {
+  margin: var(--space-200) 0 0;
+  padding: var(--space-100) 0 var(--space-200);
+  border-bottom: 1px solid var(--color-line);
+  animation: rise-in var(--duration-reveal) var(--ease-out-expo) both;
+}
+
+.ze-ri-verdict-label {
+  margin: var(--space-50) 0 var(--space-100);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-2xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.ze-ri-verdict[data-verdict="tot"] .ze-ri-verdict-label {
+  color: var(--color-today);
+}
+
+.ze-ri-verdict[data-verdict="xau"] .ze-ri-verdict-label {
+  color: var(--color-danger-soft);
+}
+
+.ze-ri-verdict[data-verdict="trung"] .ze-ri-verdict-label {
+  color: var(--color-text-muted);
+}
+
+.ze-ri-reasons {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: var(--space-50);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.ze-ri-disclaimer {
+  margin-top: var(--space-100);
 }
 
 .detail-meta {
