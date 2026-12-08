@@ -8,6 +8,11 @@ import {
   getAuspiciousHours,
   getSolarTerm,
   getTruc,
+  getDayTaboos,
+  getDayThanSat,
+  getTrucIndex,
+  getTrucQuality,
+  isAuspiciousDay,
 } from "@lichta/core";
 import vietnameseDays from "vietnamese-days";
 
@@ -42,6 +47,14 @@ assert(term && term.name, "missing solar term");
 const truc = getTruc(lunar.jd);
 assert(typeof truc === "string" && truc.length > 0, "missing truc");
 
+const thanSat = getDayThanSat(lunar.jd);
+assert(typeof thanSat?.name === "string", "missing day than sat");
+assert(typeof isAuspiciousDay(lunar.jd) === "boolean", "isAuspiciousDay failed");
+assert(typeof getTrucQuality(getTrucIndex(lunar.jd)) === "string", "truc quality missing");
+const taboos = getDayTaboos(lunar);
+assert(typeof taboos.hasTaboo === "boolean", "day taboos missing");
+assert(Array.isArray(taboos.tabooNames), "tabooNames missing");
+
 const start = `${y}-${String(m).padStart(2, "0")}-01`;
 const end = `${y}-${String(m).padStart(2, "0")}-${String(new Date(y, m, 0).getDate()).padStart(2, "0")}`;
 const holidays = getHolidaysInRange(start, end, false);
@@ -58,6 +71,9 @@ console.log("smoke ok", {
   canChi: lunar.dayCanChi,
   term: term.name,
   truc,
+  thanSat: thanSat.fullName || thanSat.name,
+  hoangDao: isAuspiciousDay(lunar.jd),
+  hasTaboo: taboos.hasTaboo,
   hours,
   monthHolidayCount: holidays.length,
 });

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Lịch Việt — lịch dương và âm lịch Việt Nam, Can Chi, tiết khí, giờ hoàng đạo và ngày lễ."
+      content="Lịch Việt — lịch dương và âm lịch Việt Nam, chọn ngày tốt xấu theo việc, Can Chi, tiết khí và giờ hoàng đạo."
     />
     <meta name="theme-color" content="#07090c" />
     <title>Lịch Việt</title>
@@ -27,7 +27,7 @@
           <p class="hero-kicker caption-3">Âm lịch · Dương lịch</p>
           <h1 class="heading-brand">Lịch Việt</h1>
           <p class="body-6">
-            Tra cứu ngày âm, Can Chi, tiết khí và giờ hoàng đạo trên một lịch gọn, rõ và dễ đọc.
+            Tra cứu ngày âm, chọn ngày theo việc, Can Chi, tiết khí và giờ hoàng đạo — gọn và rõ.
           </p>
         </div>
 
@@ -51,8 +51,22 @@
 
       <main id="main" class="layout">
         <section class="calendar-panel" aria-label="Lưới lịch tháng">
+          <div class="purpose-bar" aria-labelledby="purpose-heading">
+            <div class="purpose-bar-copy">
+              <h2 class="caption-3" id="purpose-heading">Chọn việc</h2>
+              <p class="body-6" id="purpose-hint">Hoàng Đạo · Trực · ngày kỵ</p>
+            </div>
+            <div class="purpose-chips" id="purpose-chips" role="radiogroup" aria-label="Mục đích chọn ngày"></div>
+          </div>
+
           <div class="weekday-row" id="weekday-row" aria-hidden="true"></div>
           <div class="day-grid" id="day-grid" role="grid" aria-label="Các ngày trong tháng"></div>
+          <p class="ze-ri-legend caption-3" aria-hidden="true">
+            <span class="legend-tot">Tốt</span>
+            <span class="legend-trung">Trung</span>
+            <span class="legend-xau">Xấu</span>
+            theo việc đã chọn
+          </p>
 
           <aside class="holiday-panel" aria-labelledby="holiday-heading">
             <h2 class="heading-5" id="holiday-heading">Ngày lễ trong tháng</h2>
@@ -74,6 +88,15 @@
           <h2 class="detail-solar" id="detail-solar">01 / 01</h2>
           <p class="title-3" id="detail-solar-year">2026</p>
 
+          <div class="ze-ri-verdict" id="ze-ri-verdict" aria-live="polite">
+            <p class="caption-3">Theo việc</p>
+            <p class="ze-ri-verdict-label" id="ze-ri-verdict-label">Trung</p>
+            <ul class="ze-ri-reasons" id="ze-ri-reasons"></ul>
+            <p class="body-6 ze-ri-disclaimer">
+              Gợi ý theo lịch truyền thống (@lichta), không thay lời thầy.
+            </p>
+          </div>
+
           <dl class="detail-meta">
             <div class="meta-row">
               <dt>Âm lịch</dt>
@@ -90,6 +113,10 @@
             <div class="meta-row">
               <dt>Trực</dt>
               <dd id="detail-truc">Kiến</dd>
+            </div>
+            <div class="meta-row">
+              <dt>Thần sát</dt>
+              <dd id="detail-thansat">Thanh Long</dd>
             </div>
           </dl>
 
